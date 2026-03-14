@@ -1,0 +1,129 @@
+commit 4f9d1f80861b603483e7d0c5138a1da58cc6122d
+Author: AI Automator <automator@example.com>
+Date:   Sat Mar 14 16:20:17 2026 -0400
+
+    fix: revert to stable gemini-1.5-flash model name
+
+diff --git a/src/App.tsx b/src/App.tsx
+index 097e354..8e5328a 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -154,7 +154,7 @@ export default function App() {
+               reader.readAsDataURL(img.blob);
+             });
+ 
+-            const model = 'gemini-1.5-flash-8b'; 
++            const model = 'gemini-1.5-flash'; 
+             const prompt = "Briefly describe this image for alt text accessibility purposes. Be concise and objective. Do not start with 'Image of' or 'Picture of'.";
+ 
+             const response = await ai.models.generateContent({
+@@ -295,7 +295,7 @@ export default function App() {
+               reader.readAsDataURL(img.blob);
+             });
+ 
+-            const model = 'gemini-1.5-flash-8b'; 
++            const model = 'gemini-1.5-flash'; 
+             const prompt = "Briefly describe this image for alt text accessibility purposes. Be concise and objective. Do not start with 'Image of' or 'Picture of'.";
+ 
+             const response = await ai.models.generateContent({
+
+commit d369d9e3134e000bcde765ad83e5059e47afa6a4
+Author: AI Automator <automator@example.com>
+Date:   Sat Mar 14 16:18:39 2026 -0400
+
+    perf: use gemini-1.5-flash-8b for faster and 50% cheaper execution
+
+diff --git a/src/App.tsx b/src/App.tsx
+index 1cbf364..097e354 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -154,7 +154,7 @@ export default function App() {
+               reader.readAsDataURL(img.blob);
+             });
+ 
+-            const model = 'gemini-1.5-flash-latest'; 
++            const model = 'gemini-1.5-flash-8b'; 
+             const prompt = "Briefly describe this image for alt text accessibility purposes. Be concise and objective. Do not start with 'Image of' or 'Picture of'.";
+ 
+             const response = await ai.models.generateContent({
+@@ -295,7 +295,7 @@ export default function App() {
+               reader.readAsDataURL(img.blob);
+             });
+ 
+-            const model = 'gemini-1.5-flash-latest'; 
++            const model = 'gemini-1.5-flash-8b'; 
+             const prompt = "Briefly describe this image for alt text accessibility purposes. Be concise and objective. Do not start with 'Image of' or 'Picture of'.";
+ 
+             const response = await ai.models.generateContent({
+
+commit dcf7777887a889ad7cd452ed3d6cdb6c7eb43457
+Author: AI Automator <automator@example.com>
+Date:   Sat Mar 14 16:17:09 2026 -0400
+
+    fix: update gemini model name to correctly resolve
+
+diff --git a/src/App.tsx b/src/App.tsx
+index 98cd60f..1cbf364 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -154,7 +154,7 @@ export default function App() {
+               reader.readAsDataURL(img.blob);
+             });
+ 
+-            const model = 'gemini-flash-latest'; 
++            const model = 'gemini-1.5-flash-latest'; 
+             const prompt = "Briefly describe this image for alt text accessibility purposes. Be concise and objective. Do not start with 'Image of' or 'Picture of'.";
+ 
+             const response = await ai.models.generateContent({
+@@ -187,8 +187,9 @@ export default function App() {
+               currentImages[imgIndex].newAltText = altText;
+             }
+ 
+-          } catch (e) {
++          } catch (e: any) {
+             console.error(`Failed to generate for image ${img.id}`, e);
++            throw e;
+           }
+         }));
+       }
+@@ -215,9 +216,9 @@ export default function App() {
+ 
+       updatePresentation(id, { status: 'complete' });
+ 
+-    } catch (err) {
++    } catch (err: any) {
+       console.error(err);
+-      updatePresentation(id, { status: 'error', error: 'Processing failed.' });
++      updatePresentation(id, { status: 'error', error: err.message || 'Processing failed.' });
+     }
+   };
+ 
+@@ -294,7 +295,7 @@ export default function App() {
+               reader.readAsDataURL(img.blob);
+             });
+ 
+-            const model = 'gemini-flash-latest'; 
++            const model = 'gemini-1.5-flash-latest'; 
+             const prompt = "Briefly describe this image for alt text accessibility purposes. Be concise and objective. Do not start with 'Image of' or 'Picture of'.";
+ 
+             const response = await ai.models.generateContent({
+@@ -321,8 +322,9 @@ export default function App() {
+               return p;
+             }));
+ 
+-          } catch (e) {
++          } catch (e: any) {
+             console.error(`Failed to generate for image ${img.id}`, e);
++            throw e;
+           }
+         }));
+       }
+@@ -332,7 +334,7 @@ export default function App() {
+         updatePresentation(id, { status: 'idle' }); // Reset status so they can try again
+         return;
+       }
+-      updatePresentation(id, { status: 'error', error: 'AI generation failed.' });
++      updatePresentation(id, { status: 'error', error: err.message || 'AI generation failed.' });
+     }
+   };
+ 

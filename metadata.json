@@ -1,0 +1,5 @@
+{
+  "name": "PowerPoint Alt Text Automator",
+  "description": "Automate the creation of alt text for images in PowerPoint files using Gemini AI.",
+  "requestFramePermissions": []
+}
